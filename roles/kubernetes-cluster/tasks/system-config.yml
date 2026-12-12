@@ -14,6 +14,24 @@
     state: "{{ item.state }}"
   loop: "{{ modprobes }}"
 
+- name: Configure kernel parameters for Kubernetes
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/99-kubernetes.conf
+    reload: true
+    state: present
+  loop:
+    - { name: net.ipv4.ip_local_reserved_ports,   value: "30000-32767" }
+    - { name: net.ipv4.tcp_keepalive_time,         value: "600" }
+    - { name: net.ipv4.tcp_fin_timeout,            value: "30" }
+    - { name: net.ipv4.tcp_keepalive_intvl,        value: "60" }
+    - { name: net.ipv4.tcp_keepalive_probes,       value: "3" }
+    - { name: net.ipv4.tcp_syncookies,             value: "1" }
+    - { name: net.ipv4.tcp_rmem,                   value: "4096 87380 16777216" }
+    - { name: net.ipv4.tcp_wmem,                   value: "4096 65536 16777216" }
+    #- { name: net.ipv4.vs.conn_reuse_mode,         value: "1" }
+
 - name: Sysctl without rebbot
   command: sysctl --system
 

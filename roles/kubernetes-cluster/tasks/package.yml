@@ -1,8 +1,10 @@
 - name: Install containerd
-  command: dnf install containerd.io --allowerasing
+  dnf:
+    name: containerd
+    state: latest
 
 - name: Install all Kubernetes packages
-  yum:
+  dnf:
     name: "{{ item.name }}"
     state: "{{ item.state }}"
     disable_excludes: kubernetes
