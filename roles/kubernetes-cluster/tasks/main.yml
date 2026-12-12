@@ -1,7 +1,10 @@
 ---
 # tasks file for kubernetes-cluster
-- name: add Kubernetes packages
-  include_vars: kube_packages.yml
+- name: Repo 
+  include_tasks: repo.yml
+
+#- name: add Kubernetes packages
+#  include_vars: kube_packages.yml
 
 - name: add modprobe vars
   include_vars: modprobe.yml
@@ -10,9 +13,6 @@
   template:
     src: templates/hosts.j2
     dest: /etc/hosts
-
-- name: Repo 
-  include_tasks: repo.yml
 
 - name: System config
   include_tasks: system-config.yml

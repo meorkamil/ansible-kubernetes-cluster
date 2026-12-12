@@ -1,12 +1,22 @@
-- name: Add Kubernetes repos
-  yum_repository:
-    file: Kubernetes
-    name: Kubernetes
+- name: Add Kubernetes repository
+  ansible.builtin.yum_repository:
+    name: kubernetes
     description: Kubernetes
-    baseurl: https://packages.cloud.google.com/yum/repos/kubernetes-el7-$basearch
-    enabled: yes
-    gpgcheck: yes
-    gpgkey: https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+    baseurl: https://pkgs.k8s.io/core:/stable:/v1.36/rpm/
+    enabled: true
+    gpgcheck: true
+    gpgkey: https://pkgs.k8s.io/core:/stable:/v1.36/rpm/repodata/repomd.xml.key
+    exclude:
+      - kubelet
+      - kubeadm
+      - kubectl
+      - cri-tools
+      - kubernetes-cni
 
-- name: Add Conatinerd in Docker repos
-  raw: dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
+- name: Add Docker CE repository
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/rhel/docker-ce.repo
+    dest: /etc/yum.repos.d/docker-ce.repo
+    owner: root
+    group: root
+    mode: '0644'

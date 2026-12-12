@@ -1,9 +1,9 @@
 [master-node]
-192.168.0.110
+k8sctrl ansible_host=192.168.0.23
 
 [worker-node]
-192.168.0.191
-192.168.0.193
+k8s02 ansible_host=192.168.0.24
+k8s03 ansible_host=192.168.0.25
 
 [kube-node:children]
 master-node

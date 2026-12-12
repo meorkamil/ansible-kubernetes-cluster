@@ -1,3 +1,12 @@
 ---
 # defaults file for kubernetes-cluster
 user: kubeadmin
+kube_package:
+  - name: kubeadm
+    state: latest
+  - name: kubelet
+    state: latest
+  - name: kubectl
+    state: latest
+  - name: kubernetes-cni
+    state: latest
